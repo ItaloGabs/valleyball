@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f86ff">
+  <title>Volley Park — Vôlei 2x2 com o celular</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="screen">
+  <canvas id="stage" aria-label="Quadra de vôlei 3D"></canvas>
+  <div id="vp-ui" class="vp-ui" aria-hidden="true"></div>
+  <div id="tags" class="tags" aria-hidden="true"></div>
+
+  <div id="hud" class="hud" hidden>
+    <div class="scoreboard" id="scoreboard"></div>
+    <div class="room-chip"><span>SALA</span><b id="hud-code">····</b></div>
+  </div>
+
+  <div id="intro" class="intro" hidden>
+    <div class="intro-title"><span class="logo-ball"></span>Vôlei</div>
+    <div class="vs-bars"></div>
+    <div class="vs-divider"></div>
+    <div class="vs-mark">VS</div>
+    <div id="vs-plates" class="vs-plates"></div>
+    <div class="vs-hint">Mexa o celular! <small>levante = pular · bata = cortar · toque = comemorar · stick = andar</small></div>
+    <div class="intro-skip">Pular ▸▸ <small>toque no celular · Enter</small></div>
+  </div>
+
+  <div id="tutorial" class="tutorial" hidden>
+    <div id="tut-card" class="tut-card"><span id="tut-tag" class="tut-tag"></span><p id="tut-text"></p></div>
+    <div class="tut-side"><div id="tut-pose" class="tut-pose"></div><div class="tut-progress"><b id="tut-kind"></b><span id="tut-checks" class="tut-checks"></span></div></div>
+    <div class="tut-ok">OK!</div>
+    <p class="tut-exit">Esc ou ☰ no celular · pausar / sair do tutorial</p>
+  </div>
+
+  <div id="burst" class="burst" aria-live="polite"></div>
+  <div id="banner" class="banner" aria-live="polite"><span class="banner-text"></span><span class="banner-sub"></span></div>
+
+  <div id="replay-ui" class="replay-ui" hidden>
+    <div class="replay-label">Repetição<span class="replay-track"><span id="replay-bar"></span></span></div>
+    <button id="replay-skip" type="button">Pular ▸▸ <small>toque no celular</small></button>
+  </div>
+
+  <div id="victory" class="victory" hidden>
+    <div class="victory-band"><span>Vitória!</span></div>
+    <div id="victory-score" class="victory-score"></div>
+  </div>
+
+  <section id="menu" class="menu">
+    <header class="menu-top">
+      <div class="logo"><span class="logo-ball"></span><span>VOLLEY<b>PARK</b></span></div>
+      <div class="join-chip">
+        <div class="qr"><img id="qr" alt="QR Code para entrar na sala" hidden><span id="qr-loading" class="qr-loading">Criando sala…</span></div>
+        <div class="join-text">
+          <span class="join-kicker">ENTRE PELO CELULAR</span>
+          <strong id="room-code">····</strong>
+          <span>ou abra <b id="join-host">—</b></span>
+          <small id="net-note">Celulares e tela na mesma rede Wi‑Fi.</small>
+        </div>
+      </div>
+    </header>
+    <div class="menu-body">
+      <div id="menu-panel" class="menu-panel"></div>
+      <div id="menu-side" class="menu-side"></div>
+    </div>
+    <footer class="menu-hint">
+      <span><i>▲</i><i>▼</i> escolher</span><span><i>◄</i><i>►</i> mudar</span><span><i>OK</i> confirmar</span><span><i>Voltar</i></span>
+      <span class="menu-host">👑 o anfitrião navega pelo celular · teclado e mouse também funcionam</span>
+    </footer>
+  </section>
+
+  <section id="results" class="results" hidden>
+    <div class="results-card">
+      <p class="kicker">FIM DE JOGO</p>
+      <h1 id="winner-title">—</h1>
+      <div id="final-sets" class="final-sets"></div>
+      <table class="stats"><thead><tr><th>Jogador</th><th>Pontos</th><th>Cortadas</th><th>Bloqueios</th><th>Aces</th><th>Perfeitos</th></tr></thead><tbody id="stats"></tbody></table>
+      <div class="results-actions"><button id="again" type="button">Jogar novamente <small>ENTER</small></button><button id="to-lobby" class="ghost" type="button">Mudar as configurações <small>ESC</small></button></div>
+    </div>
+  </section>
+
+  <div id="pause" class="pause" hidden>
+    <div class="pause-card">
+      <p class="kicker">JOGO PAUSADO</p>
+      <div id="pause-score" class="pause-score"></div>
+      <div id="pause-items" class="pause-items">
+        <button type="button" data-action="resume">Continuar</button>
+        <button type="button" data-action="restart">Reiniciar partida</button>
+        <button type="button" data-action="menu">Sair para o menu principal</button>
+      </div>
+      <p class="pause-hint">▲▼ escolher · OK confirmar · Esc continuar · o anfitrião também controla pelo celular</p>
+    </div>
+  </div>
+  <div id="sound-hint" class="sound-hint">Clique para ativar o som 🔊</div>
+  <script type="module" src="/screen.js"></script>
+</body>
+</html>
